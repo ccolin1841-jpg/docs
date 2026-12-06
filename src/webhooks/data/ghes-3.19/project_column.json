@@ -10,99 +10,39 @@
         "isRequired": true,
         "enum": [
           "created"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "project_column",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "integer or null",
-            "name": "after_id",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "cards_url",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "created_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>The unique identifier of the project column</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>Name of the project column</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "project_url",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "updated_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "url",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
-        "description": "<p>A GitHub user.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub user.</p>"
       }
     ],
     "availability": [
@@ -124,99 +64,39 @@
         "isRequired": true,
         "enum": [
           "deleted"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "project_column",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "integer or null",
-            "name": "after_id",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "cards_url",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "created_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>The unique identifier of the project column</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>Name of the project column</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "project_url",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "updated_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "url",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object or null",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
-        "description": "<p>A GitHub user.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub user.</p>"
       }
     ],
     "availability": [
@@ -238,120 +118,46 @@
         "isRequired": true,
         "enum": [
           "edited"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "changes",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "name",
-            "description": "",
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "from",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "project_column",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "integer or null",
-            "name": "after_id",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "cards_url",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "created_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>The unique identifier of the project column</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>Name of the project column</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "project_url",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "updated_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "url",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
-        "description": "<p>A GitHub user.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub user.</p>"
       }
     ],
     "availability": [
@@ -373,100 +179,40 @@
         "isRequired": true,
         "enum": [
           "moved"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.19/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "project_column",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "integer or null",
-            "name": "after_id",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "cards_url",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "created_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>The unique identifier of the project column</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>Name of the project column</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "project_url",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "updated_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "url",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [

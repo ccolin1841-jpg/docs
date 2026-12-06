@@ -10,261 +10,39 @@
         "isRequired": true,
         "enum": [
           "published"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "security_advisory",
         "description": "<p>The details of the security advisory, including summary, description, and severity.</p>",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "cvss",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "number",
-                "name": "score",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "vector_string",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "object or null",
-            "name": "cvss_severities",
-            "description": "",
-            "childParamsGroups": [
-              {
-                "type": "object or null",
-                "name": "cvss_v3",
-                "description": "",
-                "childParamsGroups": [
-                  {
-                    "type": "string or null",
-                    "name": "vector_string",
-                    "description": "<p>The CVSS 3 vector string.</p>",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "number or null",
-                    "name": "score",
-                    "description": "<p>The CVSS 3 score.</p>",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "object or null",
-                "name": "cvss_v4",
-                "description": "",
-                "childParamsGroups": [
-                  {
-                    "type": "string or null",
-                    "name": "vector_string",
-                    "description": "<p>The CVSS 4 vector string.</p>",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "number or null",
-                    "name": "score",
-                    "description": "<p>The CVSS 4 score.</p>",
-                    "isRequired": true
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "array of objects",
-            "name": "cwes",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "cwe_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "description",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "ghsa_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "identifiers",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "value",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "published_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "references",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "url",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "severity",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "summary",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "updated_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "vulnerabilities",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "object or null",
-                "name": "first_patched_version",
-                "description": "",
-                "isRequired": true,
-                "childParamsGroups": [
-                  {
-                    "type": "string",
-                    "name": "identifier",
-                    "description": "",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "object",
-                "name": "package",
-                "description": "",
-                "isRequired": true,
-                "childParamsGroups": [
-                  {
-                    "type": "string",
-                    "name": "ecosystem",
-                    "description": "",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "string",
-                    "name": "name",
-                    "description": "",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "string",
-                "name": "severity",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "vulnerable_version_range",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string or null",
-            "name": "withdrawn_at",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "sender",
-        "description": "<p>A GitHub user.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub user.</p>"
       }
     ],
     "availability": [
@@ -284,261 +62,39 @@
         "isRequired": true,
         "enum": [
           "updated"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "security_advisory",
         "description": "<p>The details of the security advisory, including summary, description, and severity.</p>",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "cvss",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "number",
-                "name": "score",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "vector_string",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "object or null",
-            "name": "cvss_severities",
-            "description": "",
-            "childParamsGroups": [
-              {
-                "type": "object or null",
-                "name": "cvss_v3",
-                "description": "",
-                "childParamsGroups": [
-                  {
-                    "type": "string or null",
-                    "name": "vector_string",
-                    "description": "<p>The CVSS 3 vector string.</p>",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "number or null",
-                    "name": "score",
-                    "description": "<p>The CVSS 3 score.</p>",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "object or null",
-                "name": "cvss_v4",
-                "description": "",
-                "childParamsGroups": [
-                  {
-                    "type": "string or null",
-                    "name": "vector_string",
-                    "description": "<p>The CVSS 4 vector string.</p>",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "number or null",
-                    "name": "score",
-                    "description": "<p>The CVSS 4 score.</p>",
-                    "isRequired": true
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "array of objects",
-            "name": "cwes",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "cwe_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "description",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "ghsa_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "identifiers",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "value",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "published_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "references",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "url",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "severity",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "summary",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "updated_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "vulnerabilities",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "object or null",
-                "name": "first_patched_version",
-                "description": "",
-                "isRequired": true,
-                "childParamsGroups": [
-                  {
-                    "type": "string",
-                    "name": "identifier",
-                    "description": "",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "object",
-                "name": "package",
-                "description": "",
-                "isRequired": true,
-                "childParamsGroups": [
-                  {
-                    "type": "string",
-                    "name": "ecosystem",
-                    "description": "",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "string",
-                    "name": "name",
-                    "description": "",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "string",
-                "name": "severity",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "vulnerable_version_range",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string or null",
-            "name": "withdrawn_at",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "sender",
-        "description": "<p>A GitHub user.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub user.</p>"
       }
     ],
     "availability": [
@@ -558,261 +114,39 @@
         "isRequired": true,
         "enum": [
           "withdrawn"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "security_advisory",
         "description": "<p>The details of the security advisory, including summary, description, and severity.</p>",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "cvss",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "number",
-                "name": "score",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "vector_string",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "object or null",
-            "name": "cvss_severities",
-            "description": "",
-            "childParamsGroups": [
-              {
-                "type": "object or null",
-                "name": "cvss_v3",
-                "description": "",
-                "childParamsGroups": [
-                  {
-                    "type": "string or null",
-                    "name": "vector_string",
-                    "description": "<p>The CVSS 3 vector string.</p>",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "number or null",
-                    "name": "score",
-                    "description": "<p>The CVSS 3 score.</p>",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "object or null",
-                "name": "cvss_v4",
-                "description": "",
-                "childParamsGroups": [
-                  {
-                    "type": "string or null",
-                    "name": "vector_string",
-                    "description": "<p>The CVSS 4 vector string.</p>",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "number or null",
-                    "name": "score",
-                    "description": "<p>The CVSS 4 score.</p>",
-                    "isRequired": true
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "array of objects",
-            "name": "cwes",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "cwe_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "description",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "ghsa_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "identifiers",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "value",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "published_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "references",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "string",
-                "name": "url",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "severity",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "summary",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "updated_at",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "array of objects",
-            "name": "vulnerabilities",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "object or null",
-                "name": "first_patched_version",
-                "description": "",
-                "isRequired": true,
-                "childParamsGroups": [
-                  {
-                    "type": "string",
-                    "name": "identifier",
-                    "description": "",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "object",
-                "name": "package",
-                "description": "",
-                "isRequired": true,
-                "childParamsGroups": [
-                  {
-                    "type": "string",
-                    "name": "ecosystem",
-                    "description": "",
-                    "isRequired": true
-                  },
-                  {
-                    "type": "string",
-                    "name": "name",
-                    "description": "",
-                    "isRequired": true
-                  }
-                ]
-              },
-              {
-                "type": "string",
-                "name": "severity",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "vulnerable_version_range",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "withdrawn_at",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "sender",
-        "description": "<p>A GitHub user.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub user.</p>"
       }
     ],
     "availability": [

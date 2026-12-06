@@ -10,8 +10,7 @@
         "isRequired": true,
         "enum": [
           "cancelled"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "string",
@@ -22,317 +21,41 @@
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "marketplace_purchase",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of string,nulls",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "previous_marketplace_purchase",
         "description": "",
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": ""
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of strings",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
@@ -352,8 +75,7 @@
         "isRequired": true,
         "enum": [
           "changed"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "string",
@@ -364,317 +86,41 @@
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "marketplace_purchase",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of string,nulls",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "previous_marketplace_purchase",
         "description": "",
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": ""
-          },
-          {
-            "type": "boolean or null",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of strings",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
@@ -694,8 +140,7 @@
         "isRequired": true,
         "enum": [
           "pending_change"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "string",
@@ -706,317 +151,41 @@
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "marketplace_purchase",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of string,nulls",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "previous_marketplace_purchase",
         "description": "",
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": ""
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of strings",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
@@ -1036,8 +205,7 @@
         "isRequired": true,
         "enum": [
           "pending_change_cancelled"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "string",
@@ -1048,317 +216,41 @@
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "marketplace_purchase",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of strings",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "previous_marketplace_purchase",
         "description": "",
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": ""
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of strings",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
@@ -1378,8 +270,7 @@
         "isRequired": true,
         "enum": [
           "purchased"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "string",
@@ -1390,317 +281,41 @@
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
-        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>The GitHub App installation. Webhook payloads contain the <code>installation</code> property when the event is configured\nfor and sent to a GitHub App. For more information,\nsee \"<a href=\"https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps\">Using webhooks with GitHub Apps</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "marketplace_purchase",
         "description": "",
         "isRequired": true,
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of string,nulls",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "object",
         "name": "previous_marketplace_purchase",
         "description": "",
-        "childParamsGroups": [
-          {
-            "type": "object",
-            "name": "account",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "login",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "node_id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string or null",
-                "name": "organization_billing_email",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "type",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "string",
-            "name": "billing_cycle",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "null",
-            "name": "free_trial_ends_on",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string or null",
-            "name": "next_billing_date",
-            "description": ""
-          },
-          {
-            "type": "boolean",
-            "name": "on_free_trial",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "object",
-            "name": "plan",
-            "description": "",
-            "isRequired": true,
-            "childParamsGroups": [
-              {
-                "type": "array of strings",
-                "name": "bullets",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "description",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "boolean",
-                "name": "has_free_trial",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "id",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "monthly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "string",
-                "name": "price_model",
-                "description": "",
-                "isRequired": true,
-                "enum": [
-                  "FREE",
-                  "FLAT_RATE",
-                  "PER_UNIT"
-                ]
-              },
-              {
-                "type": "string or null",
-                "name": "unit_name",
-                "description": "",
-                "isRequired": true
-              },
-              {
-                "type": "integer",
-                "name": "yearly_price_in_cents",
-                "description": "",
-                "isRequired": true
-              }
-            ]
-          },
-          {
-            "type": "integer",
-            "name": "unit_count",
-            "description": "",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [

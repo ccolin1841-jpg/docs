@@ -6,6 +6,8 @@ permissions: '{% data reusables.copilot.usage-metrics-permissions %}'
 versions:
   feature: copilot
 contentType: reference
+docsTeamMetrics:
+  - copilot-usage-metrics
 allowTitleToDifferFromFilename: true
 category:
   - Copilot usage metrics
@@ -16,6 +18,9 @@ category:
 The {% data variables.product.prodname_copilot_short %} usage metrics APIs do not publish a single pre-aggregated team report. Team-level metrics are constructed by joining the **user-teams** report (which lists each user's team memberships for a given day) with the **per-user usage metrics** report (which contains each user's {% data variables.product.prodname_copilot_short %} activity for that day). Aggregating the joined rows by `team_id` produces team-level metrics.
 
 The same join recipe supports any team-level slice you need: per `(team, day)`, per `(team, day, language)`, per `(team, day, IDE)`, over rolling windows, and so on.
+
+> [!NOTE]
+> If you only need a UI-based view of team-level adoption, the impact dashboard's user-team mapping surfaces team-level adoption cohort data natively, without requiring you to build the join described in this article. See [AUTOTITLE](/copilot/how-tos/administer-copilot/view-impact-dashboard). Use the manual join described below when you need raw per-team NDJSON data, such as for custom BI reporting, or team-level metrics beyond adoption cohorts.
 
 ## Fetching the reports
 
@@ -41,7 +46,7 @@ Each endpoint returns a response of the form:
 
 Download the file at each URL within the link's expiration window to retrieve the rows for that report.
 
-For complete request and response schemas, authentication requirements, and related endpoints, see [AUTOTITLE](/rest/copilot/copilot-usage-metrics). For an overview of how individual usage metric fields are defined, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics).
+For complete request and response schemas, authentication requirements, and related endpoints, see [AUTOTITLE](/rest/copilot/copilot-usage-metrics). For an overview of how individual usage metric fields are defined, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/metrics-api-fields).
 
 For a multi-day window, call the daily endpoints once per day and aggregate the daily results. See [Building rolling-window team reports](#building-rolling-window-team-reports) below.
 
@@ -78,7 +83,7 @@ These reports contain each user's {% data variables.product.prodname_copilot_sho
 | `organization_users_1_day` | One row per `(user_id, day, organization_id)` with the user's {% data variables.product.prodname_copilot_short %} activity within that organization for the day. | `user_id`, `day`, `organization_id`, `enterprise_id`, activity counters, breakdown arrays |
 | `users_1_day` | One row per `(user_id, day, enterprise_id)` with the user's {% data variables.product.prodname_copilot_short %} activity within that enterprise for the day. | `user_id`, `day`, `enterprise_id`, activity counters, breakdown arrays |
 
-For the full list of fields available in these reports, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics).
+For the full list of fields available in these reports, see [Per-user report fields](/copilot/reference/copilot-usage-metrics/metrics-api-fields#per-user-report-fields).
 
 > [!WARNING]
 > Do not join the rolling 28-day per-user reports (`users_28_day`, `organization_users_28_day`) with the daily user-teams report. The user-teams report reflects team membership on a single day, so joining 28 days of activity against a single-day membership snapshot attributes the full 28 days of activity to whichever teams the user happens to belong to on the join day. This mis-attributes activity to the wrong teams whenever team membership changed during the window. Always join daily activity with daily user-teams, then aggregate to your desired window.
@@ -156,6 +161,12 @@ The join is an inner join: a team appears in the result for a given day only if 
 
 Per-dimension breakdowns live in array fields on each per-user row (`totals_by_ide`, `totals_by_language_feature`, `totals_by_language_model`, `totals_by_model_feature`). To group by a dimension, expand the relevant array as part of the join, add the dimension columns to your grouping, and aggregate the per-element counters scoped to that dimension. `language` and `ide` live in separate arrays, so a team-level `(language × ide)` cross-tab takes two queries combined in your application.
 
+### Cutting by {% data variables.copilot.agent_app %}
+
+Usage for each {% data variables.copilot.agent_app %} is in the `totals_by_3rd_party_agent` array on each per-user row. To create team-level {% data variables.copilot.agent_app %} metrics, expand the array after joining the reports, group by `team_id` and `agent_id`, and sum the nested `user_initiated_interaction_count`. Use `agent_id` as the stable grouping key and `agent_name` for display.
+
+Per-user {% data variables.copilot.agent_app %} entries do not include `session_count`, so you cannot derive team-level session counts from the user-teams join.
+
 ### Building rolling-window team reports
 
 To produce a rolling-window team report (for example, a 28-day rollup):
@@ -173,11 +184,10 @@ The per-day join is what ensures each day's activity is attributed to whichever 
 * **Users on multiple teams contribute to each team they belong to.** Be careful when combining team rows back into an org or enterprise total—multi-team users will be counted more than once. Use the per-user report directly (without the user-teams join) for org or enterprise totals.
 * **Sub-threshold teams are absent from the user-teams report.** Teams with fewer than 5 seated {% data variables.product.prodname_copilot_short %} users on a given day are excluded, so their activity is not represented in team-level results even though the activity is still in the per-user report.
 * **Distinct-user counts cannot be summed across days.** When rolling up over a multi-day window, evaluate `COUNT(DISTINCT user_id)` over the joined rows for the whole window rather than summing daily counts.
-* **More feature surfaces are tracked.** The volume counters (`code_generation_activity_count`, `code_acceptance_activity_count`, and the `loc_*` counters) aggregate activity across multiple {% data variables.product.prodname_copilot_short %} surfaces—inline IDE completions, chat panel actions, and (for accepted-line counters) {% data variables.copilot.copilot_agent_short %} edits. For per-counter surface coverage details, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics). If you previously consumed similar metrics from a surface that counted only inline IDE completions, expect higher values in these counters and re-baseline rather than diffing across the cutover.
+* **More feature surfaces are tracked.** The volume counters (`code_generation_activity_count`, `code_acceptance_activity_count`, and the `loc_*` counters) aggregate activity across multiple {% data variables.product.prodname_copilot_short %} surfaces—inline IDE completions, chat panel actions, and (for accepted-line counters) {% data variables.copilot.copilot_agent_short %} edits. If you previously consumed similar metrics from a surface that counted only inline IDE completions, expect higher values in these counters and re-baseline rather than diffing across the cutover.
 * **Take advantage of the new dimensions.** Per-IDE, per-feature, per-`(language, feature)`, per-`(language, model)`, and per-`(model, feature)` breakdowns are available on each per-user row, enabling team-level reports that previous team-metric surfaces did not support.
 
 ## Next steps
 
-* For the full schema and field reference for the per-user usage metrics report, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/copilot-usage-metrics).
 * For example JSON payloads from the usage metrics endpoints, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/example-schema).
 * For guidance on reconciling metrics across the dashboard, APIs, and exports, see [AUTOTITLE](/copilot/reference/copilot-usage-metrics/reconciling-usage-metrics).

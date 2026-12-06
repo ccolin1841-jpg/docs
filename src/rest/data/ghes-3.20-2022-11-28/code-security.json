@@ -133,7 +133,10 @@
                     ]
                   },
                   "description": {
-                    "type": "string",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
                     "description": "A description of the code security configuration"
                   },
                   "advanced_security": {
@@ -688,7 +691,10 @@
                   ]
                 },
                 "description": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "A description of the code security configuration"
                 },
                 "advanced_security": {
@@ -931,7 +937,7 @@
         },
         {
           "httpStatusCode": "400",
-          "description": "<p>Bad Request</p>"
+          "description": "<p>Bad Request because security product settings conflict, are unsupported by your plan, or required products are not enabled in the configuration.</p>"
         },
         {
           "httpStatusCode": "403",
@@ -940,6 +946,10 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because of unavailable security products, invalid feature dependencies, or an invalid configuration.</p>"
         }
       ],
       "previews": [],
@@ -1076,7 +1086,10 @@
                         ]
                       },
                       "description": {
-                        "type": "string",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
                         "description": "A description of the code security configuration"
                       },
                       "advanced_security": {
@@ -1416,7 +1429,10 @@
                   ]
                 },
                 "description": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "A description of the code security configuration"
                 },
                 "advanced_security": {
@@ -1778,33 +1794,6 @@
           ]
         },
         {
-          "type": "object",
-          "name": "code_scanning_default_setup_options",
-          "description": "<p>Feature options for code scanning default setup</p>",
-          "childParamsGroups": [
-            {
-              "type": "string",
-              "name": "runner_type",
-              "description": "<p>Whether to use labeled runners or standard GitHub runners.</p>",
-              "enum": [
-                "standard",
-                "labeled",
-                "not_set"
-              ]
-            },
-            {
-              "type": "string or null",
-              "name": "runner_label",
-              "description": "<p>The label of the runner to use for code scanning default setup when runner_type is 'labeled'.</p>"
-            },
-            {
-              "type": "boolean or null",
-              "name": "allow_advanced",
-              "description": "<p>Whether to allow repos which use advanced setup</p>"
-            }
-          ]
-        },
-        {
           "type": "string",
           "name": "code_scanning_delegated_alert_dismissal",
           "description": "<p>The enablement status of code scanning delegated alert dismissal</p>",
@@ -1894,6 +1883,33 @@
             "enforced",
             "unenforced"
           ]
+        },
+        {
+          "type": "object",
+          "name": "code_scanning_default_setup_options",
+          "description": "<p>Feature options for code scanning default setup</p>",
+          "childParamsGroups": [
+            {
+              "type": "string",
+              "name": "runner_type",
+              "description": "<p>Whether to use labeled runners or standard GitHub runners.</p>",
+              "enum": [
+                "standard",
+                "labeled",
+                "not_set"
+              ]
+            },
+            {
+              "type": "string or null",
+              "name": "runner_label",
+              "description": "<p>The label of the runner to use for code scanning default setup when runner_type is 'labeled'.</p>"
+            },
+            {
+              "type": "boolean or null",
+              "name": "allow_advanced",
+              "description": "<p>Whether to allow repos which use advanced setup</p>"
+            }
+          ]
         }
       ],
       "descriptionHTML": "<p>Updates a code security configuration in an enterprise.</p>\n<p>The authenticated user must be an administrator of the enterprise in order to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>admin:enterprise</code> scope to use this endpoint.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nThe enablement status will only be returned for installed security products.</p>\n</div>",
@@ -1961,7 +1977,10 @@
                   ]
                 },
                 "description": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "A description of the code security configuration"
                 },
                 "advanced_security": {
@@ -2207,6 +2226,10 @@
           "description": "<p>Not modified</p>"
         },
         {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because of a global configuration, incompatible parameters, or invalid enforcement changes.</p>"
+        },
+        {
           "httpStatusCode": "403",
           "description": "<p>Forbidden</p>"
         },
@@ -2216,7 +2239,11 @@
         },
         {
           "httpStatusCode": "409",
-          "description": "<p>Conflict</p>"
+          "description": "<p>Conflict because security configuration work is already in progress.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because of unavailable security products or an invalid configuration.</p>"
         }
       ],
       "previews": [],
@@ -2382,7 +2409,11 @@
         },
         {
           "httpStatusCode": "409",
-          "description": "<p>Conflict</p>"
+          "description": "<p>Conflict because security configuration work is already in progress.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because the request does not match the request schema.</p>"
         }
       ],
       "previews": [],
@@ -2521,7 +2552,10 @@
                       ]
                     },
                     "description": {
-                      "type": "string",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
                       "description": "A description of the code security configuration"
                     },
                     "advanced_security": {
@@ -2771,6 +2805,10 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because a public default is not supported in the current environment.</p>"
         }
       ],
       "previews": [],
@@ -2837,13 +2875,13 @@
         },
         {
           "name": "status",
-          "description": "<p>A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.</p>\n<p>Can be: <code>all</code>, <code>attached</code>, <code>attaching</code>, <code>removed</code>, <code>enforced</code>, <code>failed</code>, <code>updating</code>, <code>removed_by_enterprise</code></p>",
           "in": "query",
           "required": false,
           "schema": {
             "type": "string",
             "default": "all"
-          }
+          },
+          "description": "<p>A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.</p>\n<p>Can be: <code>all</code>, <code>attached</code>, <code>attaching</code>, <code>removed</code>, <code>enforced</code>, <code>failed</code>, <code>updating</code>, <code>removed_by_enterprise</code></p>"
         }
       ],
       "bodyParameters": [],
@@ -3335,6 +3373,10 @@
           "description": "<p>OK</p>"
         },
         {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because of unsupported attachment statuses.</p>"
+        },
+        {
           "httpStatusCode": "403",
           "description": "<p>Forbidden</p>"
         },
@@ -3492,7 +3534,10 @@
                     ]
                   },
                   "description": {
-                    "type": "string",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
                     "description": "A description of the code security configuration"
                   },
                   "advanced_security": {
@@ -4109,7 +4154,10 @@
                   ]
                 },
                 "description": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "A description of the code security configuration"
                 },
                 "advanced_security": {
@@ -4349,6 +4397,22 @@
         {
           "httpStatusCode": "201",
           "description": "<p>Successfully created code security configuration</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because security product settings conflict, are unsupported by your plan, or required products are not enabled in the configuration.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because of unavailable security products, invalid feature dependencies, or an invalid configuration.</p>"
         }
       ],
       "previews": [],
@@ -4489,7 +4553,10 @@
                         ]
                       },
                       "description": {
-                        "type": "string",
+                        "type": [
+                          "string",
+                          "null"
+                        ],
                         "description": "A description of the code security configuration"
                       },
                       "advanced_security": {
@@ -4935,7 +5002,10 @@
                   ]
                 },
                 "description": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "A description of the code security configuration"
                 },
                 "advanced_security": {
@@ -5311,33 +5381,6 @@
           ]
         },
         {
-          "type": "object",
-          "name": "code_scanning_default_setup_options",
-          "description": "<p>Feature options for code scanning default setup</p>",
-          "childParamsGroups": [
-            {
-              "type": "string",
-              "name": "runner_type",
-              "description": "<p>Whether to use labeled runners or standard GitHub runners.</p>",
-              "enum": [
-                "standard",
-                "labeled",
-                "not_set"
-              ]
-            },
-            {
-              "type": "string or null",
-              "name": "runner_label",
-              "description": "<p>The label of the runner to use for code scanning default setup when runner_type is 'labeled'.</p>"
-            },
-            {
-              "type": "boolean or null",
-              "name": "allow_advanced",
-              "description": "<p>Whether to allow repos which use advanced setup</p>"
-            }
-          ]
-        },
-        {
           "type": "string",
           "name": "code_scanning_delegated_alert_dismissal",
           "description": "<p>The enablement status of code scanning delegated alert dismissal</p>",
@@ -5466,6 +5509,33 @@
             "enforced",
             "unenforced"
           ]
+        },
+        {
+          "type": "object",
+          "name": "code_scanning_default_setup_options",
+          "description": "<p>Feature options for code scanning default setup</p>",
+          "childParamsGroups": [
+            {
+              "type": "string",
+              "name": "runner_type",
+              "description": "<p>Whether to use labeled runners or standard GitHub runners.</p>",
+              "enum": [
+                "standard",
+                "labeled",
+                "not_set"
+              ]
+            },
+            {
+              "type": "string or null",
+              "name": "runner_label",
+              "description": "<p>The label of the runner to use for code scanning default setup when runner_type is 'labeled'.</p>"
+            },
+            {
+              "type": "boolean or null",
+              "name": "allow_advanced",
+              "description": "<p>Whether to allow repos which use advanced setup</p>"
+            }
+          ]
         }
       ],
       "descriptionHTML": "<p>Updates a code security configuration in an organization.</p>\n<p>The authenticated user must be an administrator or security manager for the organization to use this endpoint.</p>\n<p>OAuth app tokens and personal access tokens (classic) need the <code>write:org</code> scope to use this endpoint.</p>\n<div class=\"ghd-alert ghd-alert-accent\" data-container=\"alert\"><p class=\"ghd-alert-title\"><svg version=\"1.1\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" class=\"octicon mr-2\" aria-hidden><path d=\"M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z\"></path></svg>Note</p>\n<p>\nOnly installed security products may be specified in the request body. Specifying an uninstalled security product will result in a validation error.</p>\n</div>",
@@ -5540,7 +5610,10 @@
                   ]
                 },
                 "description": {
-                  "type": "string",
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "description": "A description of the code security configuration"
                 },
                 "advanced_security": {
@@ -5784,6 +5857,26 @@
         {
           "httpStatusCode": "204",
           "description": "<p>Response when no new updates are made</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because of a global configuration, incompatible parameters, or an attempt to update attributes of an enterprise-owned configuration.</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>Conflict because security configuration work is already in progress.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because of invalid enforcement values, unavailable security products, an attempt to change enterprise-enforced enforcement, or an invalid configuration.</p>"
         }
       ],
       "previews": [],
@@ -5958,6 +6051,26 @@
         {
           "httpStatusCode": "202",
           "description": "<p>Accepted</p>"
+        },
+        {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request</p>"
+        },
+        {
+          "httpStatusCode": "403",
+          "description": "<p>Forbidden</p>"
+        },
+        {
+          "httpStatusCode": "404",
+          "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "409",
+          "description": "<p>Conflict because security configuration work is already in progress for the\norganization, security configuration changes are blocked for the organization,\nor another organization in the same enterprise is applying security configurations.</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because the body does not match the request schema, <code>scope</code>\nis <code>selected</code> but <code>selected_repository_ids</code> is missing or empty, or a non-empty\n<code>selected_repository_ids</code> array is provided for another scope.</p>"
         }
       ],
       "previews": [],
@@ -6100,7 +6213,10 @@
                       ]
                     },
                     "description": {
-                      "type": "string",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
                       "description": "A description of the code security configuration"
                     },
                     "advanced_security": {
@@ -6350,6 +6466,10 @@
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because a public default is not supported in the current environment.</p>"
         }
       ],
       "previews": [],
@@ -6420,13 +6540,13 @@
         },
         {
           "name": "status",
-          "description": "<p>A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.</p>\n<p>Can be: <code>all</code>, <code>attached</code>, <code>attaching</code>, <code>detached</code>, <code>removed</code>, <code>enforced</code>, <code>failed</code>, <code>updating</code>, <code>removed_by_enterprise</code></p>",
           "in": "query",
           "required": false,
           "schema": {
             "type": "string",
             "default": "all"
-          }
+          },
+          "description": "<p>A comma-separated list of statuses. If specified, only repositories with these attachment statuses will be returned.</p>\n<p>Can be: <code>all</code>, <code>attached</code>, <code>attaching</code>, <code>detached</code>, <code>removed</code>, <code>enforced</code>, <code>failed</code>, <code>updating</code>, <code>removed_by_enterprise</code></p>"
         }
       ],
       "bodyParameters": [],
@@ -6918,12 +7038,20 @@
           "description": "<p>OK</p>"
         },
         {
+          "httpStatusCode": "400",
+          "description": "<p>Bad Request because of unsupported attachment statuses.</p>"
+        },
+        {
           "httpStatusCode": "403",
           "description": "<p>Forbidden</p>"
         },
         {
           "httpStatusCode": "404",
           "description": "<p>Resource not found</p>"
+        },
+        {
+          "httpStatusCode": "422",
+          "description": "<p>Validation failed because <code>removed</code> and <code>detached</code> are requested together.</p>"
         }
       ],
       "previews": [],
@@ -7047,7 +7175,10 @@
                       ]
                     },
                     "description": {
-                      "type": "string",
+                      "type": [
+                        "string",
+                        "null"
+                      ],
                       "description": "A description of the code security configuration"
                     },
                     "advanced_security": {

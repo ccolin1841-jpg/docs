@@ -10,201 +10,46 @@
         "isRequired": true,
         "enum": [
           "created"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
         "description": "<p>Installation</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "array of objects",
         "name": "repositories",
         "description": "<p>An array of repository objects that the installation can access.</p>",
-        "childParamsGroups": [
-          {
-            "type": "string",
-            "name": "full_name",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>Unique identifier of the repository</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>The name of the repository.</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "private",
-            "description": "<p>Whether the repository is private or public.</p>",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "object or null",
         "name": "requester",
         "description": "",
-        "childParamsGroups": [
-          {
-            "type": "string",
-            "name": "avatar_url",
-            "description": ""
-          },
-          {
-            "type": "boolean",
-            "name": "deleted",
-            "description": ""
-          },
-          {
-            "type": "string or null",
-            "name": "email",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "events_url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "followers_url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "following_url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "gists_url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "gravatar_id",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "html_url",
-            "description": ""
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "login",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "organizations_url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "received_events_url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "repos_url",
-            "description": ""
-          },
-          {
-            "type": "boolean",
-            "name": "site_admin",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "starred_url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "subscriptions_url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "type",
-            "description": "",
-            "enum": [
-              "Bot",
-              "User",
-              "Organization"
-            ]
-          },
-          {
-            "type": "string",
-            "name": "url",
-            "description": ""
-          },
-          {
-            "type": "string",
-            "name": "user_view_type",
-            "description": ""
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
@@ -224,70 +69,34 @@
         "isRequired": true,
         "enum": [
           "deleted"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
         "description": "<p>Installation</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "array of objects",
         "name": "repositories",
         "description": "<p>An array of repository objects that the installation can access.</p>",
-        "childParamsGroups": [
-          {
-            "type": "string",
-            "name": "full_name",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>Unique identifier of the repository</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>The name of the repository.</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "private",
-            "description": "<p>Whether the repository is private or public.</p>",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "null",
@@ -298,8 +107,7 @@
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
@@ -319,70 +127,34 @@
         "isRequired": true,
         "enum": [
           "new_permissions_accepted"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
         "description": "<p>Installation</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "array of objects",
         "name": "repositories",
         "description": "<p>An array of repository objects that the installation can access.</p>",
-        "childParamsGroups": [
-          {
-            "type": "string",
-            "name": "full_name",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>Unique identifier of the repository</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>The name of the repository.</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "private",
-            "description": "<p>Whether the repository is private or public.</p>",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "null",
@@ -393,8 +165,7 @@
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
@@ -414,70 +185,34 @@
         "isRequired": true,
         "enum": [
           "suspend"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
         "description": "<p>Installation</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "array of objects",
         "name": "repositories",
         "description": "<p>An array of repository objects that the installation can access.</p>",
-        "childParamsGroups": [
-          {
-            "type": "string",
-            "name": "full_name",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>Unique identifier of the repository</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>The name of the repository.</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "private",
-            "description": "<p>Whether the repository is private or public.</p>",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "null",
@@ -488,8 +223,7 @@
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
@@ -509,70 +243,34 @@
         "isRequired": true,
         "enum": [
           "unsuspend"
-        ],
-        "childParamsGroups": []
+        ]
       },
       {
         "type": "object",
         "name": "enterprise",
-        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>",
-        "childParamsGroups": []
+        "description": "<p>An enterprise on GitHub. Webhook payloads contain the <code>enterprise</code> property when the webhook is configured\non an enterprise account or an organization that's part of an enterprise account. For more information,\nsee \"<a href=\"https://docs.github.com/enterprise-server@3.21/admin/overview/about-enterprise-accounts\">About enterprise accounts</a>.\"</p>"
       },
       {
         "type": "object",
         "name": "installation",
         "description": "<p>Installation</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       },
       {
         "type": "object",
         "name": "organization",
-        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>",
-        "childParamsGroups": []
+        "description": "<p>A GitHub organization. Webhook payloads contain the <code>organization</code> property when the webhook is configured for an\norganization, or when the event occurs from activity in a repository owned by an organization.</p>"
       },
       {
         "type": "array of objects",
         "name": "repositories",
         "description": "<p>An array of repository objects that the installation can access.</p>",
-        "childParamsGroups": [
-          {
-            "type": "string",
-            "name": "full_name",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "integer",
-            "name": "id",
-            "description": "<p>Unique identifier of the repository</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "name",
-            "description": "<p>The name of the repository.</p>",
-            "isRequired": true
-          },
-          {
-            "type": "string",
-            "name": "node_id",
-            "description": "",
-            "isRequired": true
-          },
-          {
-            "type": "boolean",
-            "name": "private",
-            "description": "<p>Whether the repository is private or public.</p>",
-            "isRequired": true
-          }
-        ]
+        "childParamsGroups": []
       },
       {
         "type": "object",
         "name": "repository",
-        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>",
-        "childParamsGroups": []
+        "description": "<p>The repository on GitHub where the event occurred. Webhook payloads contain the <code>repository</code> property\nwhen the event occurs from activity in a repository.</p>"
       },
       {
         "type": "null",
@@ -583,8 +281,7 @@
         "type": "object",
         "name": "sender",
         "description": "<p>A GitHub user.</p>",
-        "isRequired": true,
-        "childParamsGroups": []
+        "isRequired": true
       }
     ],
     "availability": [
